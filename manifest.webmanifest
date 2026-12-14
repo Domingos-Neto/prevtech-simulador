@@ -1,0 +1,19 @@
+{
+  "name": "PrevTech Simulador Pro",
+  "short_name": "PrevTech Simulador",
+  "description": "Simulador previdenciário RPPS, RGPS, Rural, Pensão, Especial, PcD e Incapacidade, ativado por código único.",
+  "lang": "pt-BR",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#06264d",
+  "theme_color": "#06264d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
