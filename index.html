@@ -475,6 +475,127 @@
     .row3{grid-template-columns:1fr 1fr}
     .stat-grid{grid-template-columns:1fr 1fr}
   }
+
+  /* ---------- Polimento profissional (27/12/2026) ----------
+     Aproveita melhor o espaco, compacta sem perder legibilidade,
+     impede corte horizontal e da cara de aplicativo ao conjunto. */
+  html,body{overflow-x:clip;max-width:100%}
+  body{background:linear-gradient(180deg,#e8eef4 0%,var(--bg) 240px,#e9eff5 100%)}
+  .app{max-width:1180px;padding:0 20px 96px}
+  .app-head{
+    margin:0 -20px;padding:12px 20px;gap:12px;flex-wrap:nowrap;
+    background:rgba(233,239,245,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(215,224,234,.9);
+  }
+  .app-head .logo-seal{width:56px}
+  .app-title{font-size:1.16rem}
+  .app-subtitle{font-size:.78rem;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .license-chip{white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,106,0,.25)}
+  .icon-btn{flex:none;border-radius:13px;background:#fff}
+  .tabs{
+    width:fit-content;max-width:100%;gap:4px;margin:16px 0 18px;padding:5px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    box-shadow:0 8px 24px rgba(6,38,77,.08);
+  }
+  .tab{border:0;background:transparent;padding:9px 17px;min-height:42px;border-radius:999px}
+  .tab[aria-selected="true"]{box-shadow:0 6px 16px rgba(6,38,77,.22),inset 0 -3px 0 var(--orange)}
+  .view h2.view-title{font-size:1.62rem;margin:2px 0 5px}
+  .view p.view-lead{margin:0 0 17px;max-width:780px;font-size:.97rem}
+  .grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:20px}
+  .lic-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+  @media (min-width:861px){
+    #view-simular .grid>div:last-child{position:sticky;top:96px}
+  }
+  .card{
+    min-width:0;padding:20px;border-radius:18px;
+    box-shadow:0 10px 30px rgba(6,38,77,.09),0 1px 4px rgba(6,38,77,.05);
+  }
+  .card h3{display:flex;align-items:center;gap:10px;margin:0 0 15px;font-size:1.04rem}
+  .card h3::before{content:"";flex:none;width:4px;height:20px;border-radius:99px;background:var(--orange)}
+  .field{margin-bottom:13px;min-width:0}
+  label.f-label,.f-label{font-size:.84rem;font-weight:750;color:#213a55;margin:0 0 6px}
+  .field input,.field select{
+    min-width:0;min-height:50px;padding:11px 13px;border-radius:12px;background:#fbfcfe;
+    text-overflow:ellipsis;
+  }
+  .field .hint{margin-top:5px}
+  .row2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .seg{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;padding:4px;
+    border:1px solid var(--line);border-radius:14px;background:#edf2f7;
+  }
+  .seg button{min-width:0;min-height:46px;padding:9px 6px;border-radius:10px;background:transparent}
+  .seg button[aria-pressed="true"]{box-shadow:0 6px 16px rgba(6,38,77,.22),inset 0 -3px 0 var(--orange)}
+  .seg-modules{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .seg-modules button:nth-child(n+4){border-top:0}
+  .seg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .explain-box{border-left:4px solid var(--cyan);border-radius:12px;padding:12px 14px}
+  .result-hero{padding:22px;border-radius:18px;overflow:hidden;position:relative}
+  .result-hero::after{
+    content:"";position:absolute;right:-70px;top:-90px;width:210px;height:210px;border-radius:50%;
+    background:radial-gradient(circle,rgba(27,155,212,.34),rgba(27,155,212,0) 68%);pointer-events:none;
+  }
+  .stat-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+  .stat{min-width:0;padding:15px;border-radius:16px;box-shadow:0 6px 18px rgba(6,38,77,.06)}
+  .stat .s-value{font-size:clamp(1.16rem,2.4vw,1.34rem);overflow-wrap:anywhere}
+  .req{margin-bottom:15px}
+  .req-top{gap:6px 10px}
+  .req-name{min-width:0;overflow-wrap:anywhere}
+  .bar{height:8px}
+  .lock-card-main{border-radius:20px}
+  .btn{border-radius:12px}
+  .btn-primary{box-shadow:0 10px 22px rgba(255,106,0,.28)}
+  @media (max-width:860px),
+         (hover:none) and (pointer:coarse) and (min-width:861px) and (max-width:1100px) and (max-aspect-ratio:3/5),
+         (min-width:861px) and (max-width:1100px) and (max-aspect-ratio:3/5){
+    .app{padding:0 12px 108px}
+    .app-head{margin:0 -12px;padding:10px 12px;gap:10px}
+    .app-head .logo-seal{width:3.25rem}
+    .app-title{font-size:1.08rem}
+    .app-subtitle{font-size:.76rem}
+    .license-chip{font-size:.78rem;padding:.42rem .68rem}
+    .icon-btn{width:2.75rem;height:2.75rem}
+    .view h2.view-title{font-size:1.42rem}
+    .view p.view-lead{font-size:.96rem;margin-bottom:14px;line-height:1.5}
+    .grid,.lic-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+    .card{padding:16px 14px;border-radius:16px}
+    .card h3{font-size:1.05rem;margin-bottom:13px}
+    .field{margin-bottom:12px}
+    label.f-label,.f-label{font-size:.88rem}
+    .field input,.field select{font-size:1rem;min-height:3rem;padding:.72rem .8rem}
+    .field .hint{font-size:.84rem}
+    .seg button{min-height:3rem;font-size:.98rem;padding:.65rem .35rem}
+    .seg-modules button{font-size:.95rem;line-height:1.2}
+    .seg-modules button small,.seg3 button small{font-size:.72rem}
+    .explain-box,.warn-box{font-size:.92rem;padding:.8rem .9rem}
+    .result-hero{padding:1.15rem 1rem;border-radius:16px}
+    .stat-grid{gap:.65rem;margin-top:.8rem}
+    .stat{padding:.85rem}
+    .stat .s-label{font-size:.76rem}
+    .stat .s-value{font-size:1.24rem}
+    .stat .s-note{font-size:.86rem;line-height:1.42}
+    .req{margin-bottom:14px}
+    .req-name{font-size:.98rem}
+    .req-val{font-size:.88rem}
+    .bottom-nav{
+      left:12px;right:12px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      border:1px solid rgba(215,224,234,.95);border-radius:20px;
+      box-shadow:0 14px 34px rgba(6,38,77,.20);padding:6px;
+    }
+    .bottom-nav button{min-height:3.45rem;border-radius:14px;font-size:.8rem}
+    .bottom-nav button[aria-selected="true"]{background:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 var(--orange)}
+    .lock-wrap{padding:.8rem .7rem calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .lock-brand{padding:1.35rem 1rem 1.2rem;gap:.8rem}
+    .lock-brand .logo-seal{width:min(11.5rem,58vw)}
+    .prevtech-frame{font-size:1.55rem;padding:.5rem 1.05rem}
+    .lock-tagline{font-size:.94rem;line-height:1.45}
+    .lock-side{padding:1.35rem 1.05rem 1.5rem}
+    .lock-logo{margin-bottom:14px}
+    .lock-logo .logo-seal{width:min(9.5rem,46vw)}
+    .lock-card h2{font-size:1.42rem}
+    .lock-card p.lead{margin-bottom:18px}
+  }
 </style>
 </head>
 <body>
