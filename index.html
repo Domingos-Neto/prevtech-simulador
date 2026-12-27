@@ -1563,7 +1563,7 @@
     var F = state.sexo === "F";
     var anoAtual = new Date().getFullYear();
     var cfg = {
-      idadeReqMeses:null, idadeReqFn:null, contribReqMeses:null, servicoReqMeses:0,
+      idadeReqMeses:null, idadeReqFn:null, idadeInfo:null, contribReqMeses:null, servicoReqMeses:0,
       cargoReqMeses:0, carenciaReqMeses:0, pointsFn:null, pointsFixo:null, coefThresholdAnos:20,
       coefFixo:null, coefMode:"padrao", coefNota:null, coefTeto100:false, beneficioSM:false, pisoTeto:false,
       abono:false, explain:"", contribNome:"Tempo de contribuição", carenciaNome:"Carência",
@@ -1693,15 +1693,18 @@
         cfg.extraProva = { valor:"PPP + LTCAT", nota:"A exposição habitual e permanente é provada pelo PPP e pelo LTCAT da empresa — não basta o nome do cargo." };
         if(viaE === "transicao"){
           cfg.pointsFixo = expAnos === 15 ? 66 : expAnos === 20 ? 76 : 86;
+          cfg.idadeInfo = "Idade mínima: sem idade fixa — vale a pontuação (" + cfg.pointsFixo + " pontos)";
           cfg.explain = "<b>Especial do INSS — transição por pontos</b> (filiado até 13/11/2019): " + expAnos +
             " anos de exposição + <b>" + cfg.pointsFixo + " pontos</b> (idade + tempo de contribuição total) + carência de 180. Valor: 60% da média + 2% por ano de contribuição acima de " +
             cfg.coefThresholdAnos + ". Com a ADI 6.309, há discussão sobre optar pela regra permanente sem idade — confira o caso concreto.";
         } else if(viaE === "adquirido"){
           cfg.coefFixo = 100;
+          cfg.idadeInfo = "Idade mínima: dispensada (direito adquirido até 13/11/2019)";
           cfg.coefNota = "Direito adquirido: 100% do salário de benefício da regra antiga. Informe a média já apurada (80% dos maiores salários).";
           cfg.explain = "<b>Especial do INSS — direito adquirido:</b> quem completou " + expAnos +
             " anos de exposição até 13/11/2019 se aposenta sem idade mínima e sem pontos, com <b>100% do salário de benefício</b> (média dos 80% maiores salários de contribuição). Informe essa média no campo abaixo.";
         } else {
+          cfg.idadeInfo = "Idade mínima: não exigida (ADI 6.309/STF)";
           cfg.explain = "<b>Especial do INSS — regra permanente:</b> " + expAnos +
             " anos de exposição habitual e permanente a agentes nocivos + carência de 180 contribuições, <b>sem idade mínima</b> — as idades de 55/58/60 anos da EC 103/2019 foram declaradas inconstitucionais pelo STF na ADI 6.309 (jun/2026). Valor: 60% da média + 2% por ano de contribuição acima de " +
             cfg.coefThresholdAnos + ", entre piso e teto. Tempo especial posterior a 13/11/2019 não converte em comum.";
@@ -1715,6 +1718,7 @@
         cfg.extraProva = { valor:"PPP + LTCAT", nota:"No RPPS, a exposição é comprovada por laudo/PPP nos moldes da lei do ente. Confira se o município adotou a regra federal ou tem lei própria." };
         if(viaS === "transicao"){
           cfg.pointsFixo = 86; cfg.servicoReqMeses = 20*12;
+          cfg.idadeInfo = "Idade mínima: sem idade separada — vale a pontuação (86 pontos)";
           cfg.explain = "<b>Especial do RPPS — transição por pontos</b> (ingresso até 13/11/2019, regra federal): 25 anos de exposição + <b>86 pontos</b> (idade + contribuição total) + 20 anos de serviço público + 5 no cargo, sem idade mínima separada. Valor: 60% da média + 2% por ano acima de 20 de contribuição.";
         } else {
           cfg.idadeReqMeses = 60*12; cfg.servicoReqMeses = 120;
@@ -2196,6 +2200,8 @@
       reqs.push({ nome:"Idade mínima (" + fmtDuration(idadeReqFinal) + ")",
         atual: idadeHoje + " anos", falta: faltaDe(idadeMesesHoje, idadeReqFinal),
         pct: Math.min(100, idadeMesesHoje/idadeReqFinal*100), gargalo:"a idade mínima" });
+    } else if(cfg.idadeInfo){
+      reqs.push({ nome:cfg.idadeInfo, atual: idadeHoje + " anos", falta:0, pct:100, gargalo:"" });
     }
     if(cfg.pedagio50){
       var p50 = cfg.pedagio50;
