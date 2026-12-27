@@ -553,8 +553,11 @@
     .app-head{margin:0 -12px;padding:10px 12px;gap:10px}
     .app-head .logo-seal{width:3.25rem}
     .app-title{font-size:1.08rem}
-    .app-subtitle{font-size:.76rem}
-    .license-chip{font-size:.78rem;padding:.42rem .68rem}
+    .app-head>div:nth-child(2){min-width:0}
+    .app-title{white-space:nowrap}
+    .app-subtitle{display:none}
+    .license-chip{font-size:.76rem;padding:.42rem .62rem;max-width:10.5rem;overflow:hidden;text-overflow:ellipsis}
+    #installBtn{display:none}
     .icon-btn{width:2.75rem;height:2.75rem}
     .view h2.view-title{font-size:1.42rem}
     .view p.view-lead{font-size:.96rem;margin-bottom:14px;line-height:1.5}
